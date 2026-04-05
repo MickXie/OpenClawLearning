@@ -1,0 +1,34 @@
+@echo off
+rem OpenClaw Gateway 啟動腳本範本
+rem 版本：v2026.4.2
+rem
+rem 使用說明：
+rem 1. 把 <YOUR_USERNAME> 替換成你的 Windows 用戶名
+rem 2. 把 <YOUR_GOOGLE_ACCOUNT> 替換成你的 Google 帳號
+rem 3. 加入 FFmpeg、ImageMagick 等工具的路徑
+rem 4. 設定為 Windows 開機自動執行
+
+rem ── 基礎環境 ─────────────────────────────────────────────────────────────────
+set "HOME=C:\Users\<YOUR_USERNAME>"
+set "TMPDIR=C:\Users\<YOUR_USERNAME>\AppData\Local\Temp"
+
+rem ── PATH 設定（加入你安裝的工具路徑）────────────────────────────────────────
+set "PATH=C:\Users\<YOUR_USERNAME>\AppData\Roaming\npm;C:\Program Files\nodejs;C:\Program Files\Git\usr\bin;%PATH%"
+
+rem 如果安裝了 FFmpeg，在這裡加入路徑：
+rem set "PATH=C:\ffmpeg\bin;%PATH%"
+
+rem 如果安裝了 ImageMagick，在這裡加入路徑：
+rem set "PATH=C:\Program Files\ImageMagick-7.x;%PATH%"
+
+rem ── Google 帳號設定 ───────────────────────────────────────────────────────────
+set "GOG_ACCOUNT=<YOUR_GOOGLE_ACCOUNT>"
+
+rem ── Gateway 設定 ──────────────────────────────────────────────────────────────
+set "OPENCLAW_GATEWAY_PORT=18789"
+set "OPENCLAW_WINDOWS_TASK_NAME=OpenClaw Gateway"
+set "OPENCLAW_SERVICE_KIND=gateway"
+set "OPENCLAW_SERVICE_VERSION=2026.4.2"
+
+rem ── 啟動 Gateway ──────────────────────────────────────────────────────────────
+"C:\Program Files\nodejs\node.exe" C:\Users\<YOUR_USERNAME>\AppData\Roaming\npm\node_modules\openclaw\dist\entry.js gateway --port 18789

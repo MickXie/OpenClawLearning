@@ -1,0 +1,199 @@
+{
+  "_note": "這是設定檔範本，敏感資訊（API Key、Bot Token、User ID）已用佔位符替換",
+  "meta": {
+    "lastTouchedVersion": "2026.4.2"
+  },
+  "browser": {
+    "enabled": true,
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "auth": {
+    "profiles": {
+      "anthropic:default": {
+        "provider": "anthropic",
+        "mode": "api_key"
+      },
+      "google:manual": {
+        "provider": "google",
+        "mode": "token"
+      },
+      "openrouter:default": {
+        "provider": "openrouter",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/google/gemini-2.5-flash",
+        "fallbacks": [
+          "openrouter/google/gemini-2.5-pro"
+        ]
+      },
+      "models": {
+        "openrouter/google/gemini-2.5-flash": {
+          "alias": "Gemini 2.5 Flash"
+        },
+        "openrouter/google/gemini-2.5-pro": {
+          "alias": "Gemini 2.5 Pro"
+        },
+        "openrouter/anthropic/claude-sonnet-4.6": {
+          "alias": "Claude Sonnet 4.6"
+        }
+      },
+      "workspace": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\workspace",
+      "compaction": {
+        "reserveTokensFloor": 30000
+      },
+      "timeoutSeconds": 360,
+      "sandbox": {
+        "sessionToolsVisibility": "all"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "workspace": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\workspace",
+        "agentDir": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\agents\\main\\agent",
+        "identity": {
+          "name": "<YOUR_AGENT_NAME>"
+        }
+      },
+      {
+        "id": "coder",
+        "workspace": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\workspace-coder",
+        "agentDir": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\agents\\coder\\agent",
+        "model": {
+          "primary": "openrouter/anthropic/claude-sonnet-4.6"
+        },
+        "identity": {
+          "name": "CoderAgent"
+        }
+      },
+      {
+        "id": "researcher",
+        "workspace": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\workspace-researcher",
+        "agentDir": "C:\\Users\\<YOUR_USERNAME>\\.openclaw\\agents\\researcher\\agent",
+        "model": {
+          "primary": "openrouter/google/gemini-2.5-pro"
+        },
+        "identity": {
+          "name": "ResearchAgent"
+        }
+      }
+    ]
+  },
+  "tools": {
+    "profile": "full",
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "tavily"
+      }
+    },
+    "sessions": {
+      "visibility": "all"
+    },
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "telegram": [
+          "<YOUR_TELEGRAM_USER_ID>"
+        ]
+      }
+    },
+    "exec": {
+      "_note": "security=full 表示完整執行權限，ask=off 表示不需確認。請確保 Telegram 白名單設定正確！",
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {"enabled": true},
+        "bootstrap-extra-files": {"enabled": true},
+        "command-logger": {"enabled": true},
+        "session-memory": {"enabled": true}
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "execApprovals": {
+        "enabled": false,
+        "approvers": ["<YOUR_TELEGRAM_USER_ID>"],
+        "target": "dm"
+      },
+      "enabled": true,
+      "dmPolicy": "allowlist",
+      "botToken": "<YOUR_TELEGRAM_BOT_TOKEN>",
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      },
+      "allowFrom": [
+        "<YOUR_TELEGRAM_USER_ID>"
+      ],
+      "groupPolicy": "allowlist",
+      "streaming": "partial"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "<GENERATED_TOKEN>"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    },
+    "entries": {
+      "tavily": {
+        "enabled": true,
+        "apiKey": "<YOUR_TAVILY_API_KEY>"
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "duckduckgo": {
+        "enabled": false,
+        "config": {}
+      },
+      "browser": {
+        "enabled": true,
+        "config": {}
+      },
+      "tavily": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "apiKey": "<YOUR_TAVILY_API_KEY>"
+          }
+        }
+      }
+    }
+  }
+}
